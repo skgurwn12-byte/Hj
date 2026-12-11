@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1322"><title>DI GROUP | 2026 송년회</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500&family=Jost:wght@200;300&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1322;--deep:#070d19;--gold:#c9ac74;--ivory:#eee7d8;--mist:#bcc2cd;--line:#c9ac7447;--ease:cubic-bezier(.2,.7,.15,1);--latin:'Cormorant Garamond',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{--serif:'Noto Serif KR',serif;background:var(--navy);color:var(--ivory);font:400 15px/1.95 var(--serif);word-break:keep-all;overflow-x:hidden}
+
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 32px;background:linear-gradient(#0a1120f2 55%,#0a112000);backdrop-filter:blur(6px)}
+.brand{display:flex;align-items:center;gap:10px;font:300 15px Jost,sans-serif;letter-spacing:.36em;color:var(--gold);white-space:nowrap}
+.brand svg{width:28px;height:28px;stroke-width:2.8}
+nav{position:relative;display:flex;padding-bottom:4px}
+nav button{background:none;border:0;color:var(--mist);font:400 13px var(--serif);letter-spacing:.04em;padding:10px 24px;cursor:pointer;transition:color .4s}
+nav button:hover,nav button.active{color:var(--ivory)}
+nav button:focus-visible{outline:1px solid var(--gold)}
+nav i{position:absolute;bottom:4px;left:0;height:1px;width:0;background:var(--gold);transition:transform .6s var(--ease),width .6s var(--ease)}
+
+.page{display:none;min-height:100svh;padding:150px 24px 80px;text-align:center}
+.page.active{display:block}
+.page.active .rise{animation:rise 1.1s var(--ease) both;animation-delay:calc(var(--i,0)*.14s)}
+.page.active .rule{animation:draw 1.2s var(--ease) both .45s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes draw{from{transform:scaleX(0)}}
+.rule{display:block;width:72px;height:1px;background:var(--gold);margin:26px auto}
+h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.01em;line-height:1.5}
+h2{font-size:clamp(26px,4.4vw,40px)}
+.soft{color:var(--mist)}
+
+#home{padding:0 24px 80px}
+.intro{position:relative;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.emblem{width:clamp(110px,16vw,150px);aspect-ratio:1;color:var(--gold);stroke-width:1.1}
+.word{font:200 clamp(30px,6vw,52px)/1.4 Jost,sans-serif;letter-spacing:.42em;text-indent:.42em;white-space:nowrap;margin-top:34px;color:var(--ivory)}
+.year{font:300 14px Jost,sans-serif;letter-spacing:.5em;text-indent:.5em;color:var(--gold);margin-top:6px}
+.page.active .emblem{animation:spin 2.5s cubic-bezier(.4,0,.2,1) both}
+.page.active .word{animation:spread 2.2s var(--ease) both 1.1s}
+.page.active .year{animation:spread 2s var(--ease) both 1.7s}
+@keyframes spin{from{opacity:0;transform:rotate(-180deg)}}
+@keyframes spread{from{opacity:0;letter-spacing:0;text-indent:0}}
+.cue{position:absolute;bottom:28px;width:1px;height:52px;background:linear-gradient(transparent,var(--gold));animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+h1{font-size:clamp(23px,3.6vw,34px)}
+.when{font-size:14px;color:var(--gold);letter-spacing:.06em}
+
+.course{max-width:960px;margin:90px auto 0;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:56px}
+.course:nth-of-type(even) figure{order:2}
+.frame{overflow:hidden;aspect-ratio:4/3;border-radius:6px;box-shadow:0 18px 40px #0008}
+.frame img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.frame:hover img{transform:scale(1.07)}
+h3{font-size:27px}
+.course .rule{margin:16px auto;width:36px}
+.drinks{max-width:960px;margin:34px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.drinks .frame{aspect-ratio:3/4}
+.drinks figcaption{margin-top:24px;font-size:16px}
+.section{font-size:27px}
+.note{margin-top:44px;font-size:12px;color:var(--mist)}
+/* 화면 단위로 넘어가기 (한 화면보다 긴 곳은 자유롭게 스크롤됨) */
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+.intro,.welcome,.course.reveal,.screen{scroll-snap-align:start}
+#menu>h2{scroll-snap-align:start;scroll-margin-top:150px}
+footer{scroll-snap-align:end}
+#event,#info{scroll-snap-align:start}
+.screen{min-height:calc(100svh - var(--foot,90px))!important}
+.welcome,.course.reveal,.screen{min-height:100svh;align-content:center;padding-top:90px}
+.welcome{display:flex;flex-direction:column;justify-content:center}
+.course.reveal{margin-top:0}
+.reveal>*{opacity:0;transform:translateY(36px);transition:opacity 1.3s var(--ease),transform 1.3s var(--ease)}
+.reveal.seen>*{opacity:1;transform:none}
+
+.invite{position:relative;max-width:640px;margin:48px auto 0;padding:64px 20px;border:1px solid var(--line);overflow:hidden}
+.invite::before{content:'';position:absolute;inset:9px;border:1px solid var(--line)}
+.invite::after{content:'';position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,#f6e7c01c,transparent);animation:sweep 5s ease-in-out infinite}
+@keyframes sweep{55%,100%{left:130%}}
+.invite h3{font-size:clamp(28px,6vw,40px);color:var(--gold)}
+.invite p{font-size:clamp(12px,3.5vw,15px)}
+
+dl{max-width:520px;margin:44px auto 0}
+dl div{padding:24px 0;border-bottom:1px solid var(--line)}
+dt{font-size:12px;color:var(--gold)}
+dd{font:400 19px/1.9 var(--serif)}
+
+footer{text-align:center;padding:30px;font:italic 300 17px var(--latin);color:var(--gold);border-top:1px solid var(--line);background:var(--deep)}
+
+@media(max-width:700px){
+ header{flex-direction:column;gap:2px;padding:14px 10px}
+ nav button{padding:10px 13px;font-size:12px}
+ .course{grid-template-columns:1fr;gap:34px;margin-top:60px}
+ .course:nth-of-type(even) figure{order:0}
+ .drinks{gap:16px}
+ .drinks figcaption{font-size:14px}
+}
+/* 메뉴 첫 화면: 제목과 샐러드가 한 화면에 */
+.course.lead{margin-top:40px}
+.lead .frame{width:100%;max-height:max(200px,calc(100svh - 380px))}
+@media(max-width:700px){.course.lead{margin-top:28px;gap:18px}.lead .frame{max-height:max(160px,calc(100svh - 500px))}.lead .rule{margin:6px auto}}
+/* 고급스러움 한 스푼 */
+body{background:radial-gradient(ellipse 80% 70% at 50% 45%,#121d33,var(--navy) 60%,var(--deep)) fixed}
+body::after{content:'';position:fixed;inset:0;z-index:9;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h2{letter-spacing:.02em}
+.rule{width:110px;background:linear-gradient(90deg,transparent,var(--gold) 25% 43%,transparent 43% 57%,var(--gold) 57% 75%,transparent);position:relative;overflow:visible}
+.rule::after{content:'';position:absolute;left:50%;top:50%;width:5px;height:5px;border:1px solid var(--gold);transform:translate(-50%,-50%) rotate(45deg)}
+.course .rule,.invite .rule{width:70px}
+.it{display:block;font:italic 300 21px/1.2 var(--latin);color:var(--gold);letter-spacing:.04em;margin-bottom:6px}
+.drinks .it{font-size:17px;margin:4px 0 0}
+.frame img{filter:saturate(.9) contrast(1.04)}
+.reveal .frame img{transition:transform 2.6s var(--ease)}
+.reveal:not(.seen) .frame img{transform:scale(1.14)}
+.invite .wm{position:absolute;width:300px;height:300px;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--gold);opacity:.07;stroke-width:.8;animation:turn 60s linear infinite}
+@keyframes turn{to{transform:translate(-50%,-50%) rotate(360deg)}}
+dt{letter-spacing:.3em;text-indent:.3em}
+footer svg{display:block;width:22px;height:22px;margin:0 auto 8px;color:var(--gold);stroke-width:3}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="-50 -50 100 100">
+ <defs><path id="d" d="M4-4V-44H12A20 20 0 0 1 12-4ZM8.500-8.500V-39.500H12A15.500 15.500 0 0 1 12-8.500Z"/></defs>
+ <g fill="none" stroke="currentColor"><use href="#d"/><use href="#d" transform="rotate(90)"/><use href="#d" transform="rotate(180)"/><use href="#d" transform="rotate(270)"/></g>
+</symbol></svg>
+<header>
+ <div class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>DI GROUP</div>
+ <nav><button class="active" data-id="home">홈</button><button data-id="info">행사 안내</button><button data-id="menu">메뉴</button><button data-id="event">럭키드로우</button><i></i></nav>
+</header>
+
+<main>
+<section class="page active" id="home">
+ <div class="intro">
+  <svg class="emblem" role="img" aria-label="DI GROUP 로고"><use href="#mark"/></svg>
+  <div class="word">DI GROUP</div>
+  <div class="year">2026</div>
+  <span class="cue"></span>
+ </div>
+ <div class="welcome reveal">
+  <h1>함께 빛난 한 해,<br>더 눈부실 내일을 향해</h1>
+  <span class="rule"></span>
+  <p class="soft">한 해 동안 함께 달려온 우리,<br>오늘만큼은 즐겁게 웃고 마음껏 축하하는 시간</p>
+  <p class="when" style="margin-top:34px">12월 15일 (화), 아크메</p>
+ </div>
+</section>
+
+<section class="page" id="event">
+ <h2 class="rise">오늘의 즐거움을 더할<br>특별한 순간</h2>
+ <span class="rule"></span>
+ <p class="soft rise" style="--i:2">모두가 주인공인 연말 파티를 준비했습니다.</p>
+ <div class="invite rise" style="--i:4"><svg class="wm" aria-hidden="true"><use href="#mark"/></svg><h3>꽝 없는 럭키드로우</h3><span class="rule"></span><p>현장에서 진행되는 럭키드로우를 기대해주세요!</p></div>
+</section>
+
+<section class="page" id="menu">
+ <h2 class="rise">파티를 더욱 풍성하게</h2>
+ <span class="rule"></span>
+ <p class="soft rise" style="--i:2">맛있는 음식과 함께 특별한 저녁을 즐겨보세요.</p>
+
+ <article class="course lead rise" style="--i:4">
+  <figure class="frame"><img src="https://images.unsplash.com/photo-1762631935060-642a9e33ddba?w=1100&q=80" alt="리코타 샐러드"></figure>
+  <div><span class="it">Salad</span><h3>리코타 샐러드</h3><span class="rule"></span><p class="soft">식사 전 산뜻하게</p></div>
+ </article>
+ <article class="course reveal">
+  <figure class="frame"><img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=1100&q=80" alt="스테이크"></figure>
+  <div><span class="it">Steak</span><h3>스테이크</h3><span class="rule"></span><p class="soft">풍성하게 즐기는 메인 디시</p></div>
+ </article>
+ <article class="course reveal">
+  <figure class="frame"><img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=1100&q=80" alt="파스타"></figure>
+  <div><span class="it">Pasta</span><h3>파스타</h3><span class="rule"></span><p class="soft">기분 좋은 한 끼를 완성하는 메뉴</p></div>
+ </article>
+
+ <div class="screen reveal">
+ <h3 class="section">함께 곁들이는 한 잔</h3>
+ <div class="drinks">
+  <figure><div class="frame"><img src="https://images.unsplash.com/photo-1543253687-c931c8e01820?w=600&h=800&fit=crop&q=80" alt="제로콜라"></div><figcaption>제로콜라<span class="it">Zero Cola</span></figcaption></figure>
+  <figure><div class="frame"><img src="https://images.unsplash.com/photo-1608270586620-248524c67de9?w=600&h=800&fit=crop&q=80" alt="맥주"></div><figcaption>맥주<span class="it">Beer</span></figcaption></figure>
+  <figure><div class="frame"><img src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=600&h=800&fit=crop&q=80" alt="와인"></div><figcaption>와인<span class="it">Wine</span></figcaption></figure>
+ </div>
+ <p class="note">메뉴 구성 및 제공 내용은 현장 상황에 따라 달라질 수 있습니다.</p>
+ </div>
+</section>
+
+<section class="page" id="info">
+ <h2 class="rise">함께하는 연말의 밤</h2>
+ <span class="rule"></span>
+ <dl>
+  <div class="rise" style="--i:2"><dt>일시</dt><dd>12월 15일 (화)</dd></div>
+  <div class="rise" style="--i:3"><dt>장소</dt><dd>아크메</dd></div>
+  <div class="rise" style="--i:4"><dt>순서</dt><dd>식사, 럭키드로우, 친목 시간</dd></div>
+ </dl>
+</section>
+</main>
+<footer><svg aria-hidden="true"><use href="#mark"/></svg>Together, we shine</footer>
+
+<script>
+const btns=[...document.querySelectorAll('nav button')],pages=[...document.querySelectorAll('.page')],bar=document.querySelector('nav i');
+function mark(){const b=document.querySelector('nav .active');bar.style.width=b.offsetWidth-24+'px';bar.style.transform=`translateX(${b.offsetLeft+12}px)`}
+function show(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));btns.forEach(b=>b.classList.toggle('active',b.dataset.id===id));history.replaceState(null,'','#'+id);scrollTo({top:0,behavior:'instant'});mark()}
+btns.forEach(b=>b.onclick=()=>show(b.dataset.id));
+const h=location.hash.slice(1);if(pages.some(p=>p.id===h))show(h);else mark();
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('seen',e.isIntersecting)),{threshold:.2});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+// PC 휠: 한 번 굴리면 다음 화면까지 부드럽게 (휴대폰은 CSS 스냅 그대로)
+let moved=0,lastWheel=0;
+addEventListener('wheel',e=>{
+ if(e.ctrlKey||!e.deltaY)return;
+ e.preventDefault();
+ const now=Date.now(),tail=now-lastWheel<200&&Math.abs(e.deltaY)<50;lastWheel=now;
+ if(now-moved<900||tail)return;
+ const max=document.documentElement.scrollHeight-innerHeight,dir=Math.sign(e.deltaY);
+ const stops=[0,max,...[...document.querySelectorAll('.page.active :is(.welcome,.course.reveal,.screen)')].map(el=>Math.min(max,el.offsetTop))].sort((a,b)=>(a-b)*dir);
+ let to=stops.find(y=>(y-scrollY)*dir>5);
+ if(to===undefined)return;
+ if(Math.abs(to-scrollY)>innerHeight*1.2)to=scrollY+dir*innerHeight*.85;
+ moved=now;scrollTo({top:to,behavior:'smooth'});
+},{passive:false});
+addEventListener('resize',mark);document.fonts.ready.then(mark);
+</script>
+</body></html>
